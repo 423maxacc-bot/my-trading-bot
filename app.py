@@ -17,7 +17,7 @@ COINS = ["BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT", "ARBUSDT", "DOGE
 def send_telegram(msg):
     if TELEGRAM_TOKEN and CHAT_ID:
         try:
-            url = f"https://telegram.org{TELEGRAM_TOKEN}/sendMessage"
+            url = "https://" + "api.telegram.org/bot" + str(TELEGRAM_TOKEN) + "/sendMessage"
             requests.post(url, json={"chat_id": CHAT_ID, "text": msg}, timeout=10)
         except Exception:
             pass
